@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>TAPAK! Slap Rush — save the satay stall</title>
+<meta name="description" content="30 seconds. One sandal. Slap the pests stealing the satay, spare the cat, dodge the chili bomb. A mobile-portrait browser game.">
+<meta property="og:title" content="TAPAK! Slap Rush">
+<meta property="og:description" content="30 seconds, one sandal, zero mercy for satay thieves.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="phone" aria-label="TAPAK Slap Rush game">
+  <header id="hud">
+    <div class="hud-box"><span class="hud-label">SCORE</span><strong id="score">0</strong></div>
+    <div id="timer-wrap"><div id="timer-bar"></div><span id="timer">30.0</span></div>
+    <div class="hud-box right"><span class="hud-label">COMBO</span><strong id="combo">×1</strong></div>
+    <button id="mute" aria-label="Toggle sound">SOUND ON</button>
+  </header>
+
+  <div id="stall-sign">WARUNG SATE <span>MAK IYAH</span></div>
+  <canvas id="board" width="720" height="980" aria-label="Game board. Tap pests as they pop out of the crates."></canvas>
+  <div id="fever" hidden>FEVER ×2</div>
+  <div id="toast" role="status"></div>
+
+  <section id="overlay">
+    <img id="logo" src="assets/logo.png" alt="TAPAK! Slap Rush logo">
+    <p class="tagline">Pests are stealing tonight's satay.<br>You have <b>30 seconds</b> and one very reliable sandal.</p>
+    <div class="rules">
+      <div><i class="dot rat"></i>Slap pests <b>+10…+50</b></div>
+      <div><i class="dot cat"></i>Spare the cat <b>combo dies</b></div>
+      <div><i class="dot chili"></i>Chili bomb <b>−3 seconds</b></div>
+    </div>
+    <button id="play">SLAP TO START</button>
+    <p class="best" id="best-line"></p>
+    <p class="fine">Touch, mouse, or keys 1–9 / Q–O / A–L for the 12 crates.<br>
+    Pre-jam prototype (26 Dec) — final Slapjam entry is built in the 29–31 Dec window once the theme drops.</p>
+  </section>
+
+  <section id="end" hidden>
+    <p class="end-kicker">STALL CLOSED</p>
+    <h2 id="rank">Fast Hands</h2>
+    <p class="final"><span id="final-score">0</span><small>points</small></p>
+    <p id="end-stats"></p>
+    <p id="new-best" hidden>NEW BEST!</p>
+    <button id="again">SLAP AGAIN</button>
+    <button id="share" class="secondary">SHARE SCORE CARD (PNG)</button>
+    <p class="fine">Made with AI tools by Agung Premana (Lyso), Indonesia.</p>
+  </section>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
